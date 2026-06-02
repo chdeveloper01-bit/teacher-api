@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Management</title>
+</head>
+<body>
+
+    <h1>Teacher Management System</h1>
+
+    <h3>Add Teacher</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Add Teacher</button>
+    </form>
+
+    <hr>
+
+    <h3>Teacher List</h3>
+
+    <ol>
+        {% for x in teacher %}
+
+        <li>
+            <strong>Name:</strong> {{ x.name }} <br>
+
+            <strong>Subject:</strong> {{ x.subject }} <br>
+
+            <strong>Age:</strong> {{ x.age }} <br>
+
+            <strong>Salary:</strong> {{ x.salary }} <br>
+            <a href="/edit/{{x.id}}">✏️ Edit</a> |
+            <a href="/delete/{{x.id}}">❌ Delete</a>
+        </li>
+
+        <br>
+
+        {% endfor %}
+    </ol>
+
+</body>
+</html>
